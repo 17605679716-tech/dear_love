@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Dear Baby 💖</title>
+<style>
+  html, body {
+    margin: 0;
+    overflow: hidden;
+    background: #fffafc;
+    font-family: '微软雅黑', sans-serif;
+  }
+
+  /* 爱心动画背景 */
+  .heart {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: float 10s linear infinite;
+    opacity: 0.7;
+  }
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+  }
+  .heart::before {
+    top: -10px;
+    left: 0;
+  }
+  .heart::after {
+    left: -10px;
+    top: 0;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0) rotate(45deg);
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-100vh) rotate(45deg);
+      opacity: 0;
+    }
+  }
+
+  .tip {
+    position: absolute;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .exit-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: pink;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 9999;
+    display: none;
+    width: 80%;
+    max-width: 300px;
+  }
+
+  .exit-popup h2 {
+    margin-top: 0;
+    color: #d63384;
+  }
+
+  .exit-popup button {
+    margin: 12px;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+    cursor: pointer;
+  }
+
+  .exit-popup button:hover {
+    background: #ffe6ef;
+  }
+</style>
+</head>
+<body>
+
+<div id="popup" class="exit-popup">
+  <h2>💖 Dear baby 💖</h2>
+  <p>是否退出程序？</p>
+  <button id="yes">是</button>
+  <button id="no">否</button>
+</div>
+
+<script>
+  // ===== 温馨提示数据 =====
+  const tips = [
+    '多喝水哦~', '保持微笑呀', '每天都要元气满满', '记得吃水果', '保持好心情', '好好爱自己', '我想你了',
+    '梦想成真', '期待下一次见面', '金榜题名', '顺顺利利', '早点休息', '愿所有烦恼都消失',
+    '别熬夜', '今天过得开心嘛', '天冷了，多穿衣服'
+  ];
+
+  const colors = [
+    'lightpink', 'skyblue', 'lightgreen', 'lavender', 'lightyellow',
+    'plum', 'coral', 'bisque', 'aquamarine', 'mistyrose', 'honeydew',
+    'lavenderblush', 'oldlace'
+  ];
+
+  // ===== 随机生成温馨提示 =====
+  function createTip() {
+    const tip = document.createElement('div');
+    tip.className = 'tip';
+    tip.textContent = tips[Math.floor(Math.random() * tips.length)];
+    tip.style.background = colors[Math.floor(Math.random() * colors.length)];
+    tip.style.left = Math.random() * (window.innerWidth - 150) + 'px';
+    tip.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+    document.body.appendChild(tip);
+  }
+
+  // ===== 连续生成提示 =====
+  let total = Math.floor((window.innerWidth * window.innerHeight) / (200 * 60) * 2);
+  let delay = 0;
+  for (let i = 0; i < total; i++) {
+    setTimeout(createTip, delay);
+    delay += Math.random() * 60;
+  }
+
+  // ===== 40秒后显示退出提示 =====
+  setTimeout(() => {
+    document.getElementById('popup').style.display = 'block';
+  }, 15000);
+
+  // ===== 按钮事件 =====
+  document.getElementById('yes').onclick = () => {
+    document.body.innerHTML = '<h1 style="text-align:center;margin-top:40vh;">💖 I Love you 💖</h1>';
+  };
+  document.getElementById('no').onclick = () => {
+    document.getElementById('popup').style.display = 'none';;
+    document.getElementById('popup').style.display = 'none';
+  };
+
+  // ===== 背景飘动爱心动画 =====
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+    heart.style.transform = `scale(${Math.random() * 0.8 + 0.4}) rotate(45deg)`;
+    heart.style.background = ['#ffb6c1', '#ff69b4', '#ffc0cb', '#ff7f9f'][Math.floor(Math.random()*4)];
+    document.body.appendChild(heart);
+
+    // 一定时间后清理DOM
+    setTimeout(() => { heart.remove(); }, 12000);
+  }
+
+  setInterval(createHeart, 300); // 每0.3秒生成一个飘动爱心
+</script>
+
+</body>
+</html>
